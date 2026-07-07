@@ -1,55 +1,62 @@
+import { useEffect } from "react";
 import { Link } from "react-router-dom";
 
 export default function AboutPage() {
+  useEffect(() => {
+    const observerOptions = { threshold: 0.1 };
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("opacity-100", "translate-y-0");
+          entry.target.classList.remove("opacity-0", "translate-y-10");
+        }
+      });
+    }, observerOptions);
+
+    document
+      .querySelectorAll(".bento-item, .group, .pinterest-item")
+      .forEach((el) => {
+        el.classList.add(
+          "opacity-0",
+          "translate-y-10",
+          "transition-all",
+          "duration-700",
+          "ease-out"
+        );
+        observer.observe(el);
+      });
+
+    return () => observer.disconnect();
+  }, []);
+
   return (
     <>
 
-      <main>
-        {/* Hero: Editorial Story Intro */}
-        <section className="relative pt-20 pb-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto overflow-hidden">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-end">
-            <div className="lg:col-span-8">
-              <span className="font-label-bold text-label-bold text-secondary uppercase tracking-widest mb-4 block">
-                Our Origin
-              </span>
-              <h1 className="font-display-lg text-display-lg md:text-[80px] lg:text-[110px] leading-[0.9] tracking-tighter mb-8">
-                The space where{" "}
-                <span className="text-secondary">potential</span> meets{" "}
-                <span className="relative inline-block">
-                  play.
-                  <svg
-                    className="absolute -bottom-2 left-0 w-full h-4 text-primary-container"
-                    preserveAspectRatio="none"
-                    viewBox="0 0 100 20"
-                  >
-                    <path
-                      d="M0 10 Q25 0 50 10 T100 10"
-                      fill="none"
-                      stroke="currentColor"
-                      strokeWidth="8"
-                    />
-                  </svg>
-                </span>
-              </h1>
-            </div>
-            <div className="lg:col-span-4 pb-4">
-              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-sm">
-                Kiddicove was founded on the belief that pediatric therapy
-                shouldn't feel like a clinical chore. We've built a sanctuary
-                where every child's unique path is celebrated and nurtured.
+      <main className="pt-32">
+        {/* Hero Section */}
+        <section className="px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto mb-section-gap text-center md:text-left">
+          <div className="grid md:grid-cols-2 gap-gutter items-center">
+            <div>
+              <span className="inline-block bg-primary-container text-on-primary-container px-4 py-1 rounded-full text-label-bold font-label-bold mb-6">Our Story</span>
+              <h1 className="font-display-lg text-headline-lg-mobile md:text-display-lg mb-6 leading-tight">The space where <span className="text-secondary italic underline decoration-primary-container">potential</span> meets <span className="text-secondary italic underline decoration-primary-container">play</span>.</h1>
+              <p className="font-body-lg text-body-lg text-on-surface-variant max-w-xl mb-10">
+                Kiddicove was founded on the belief that pediatric therapy shouldn't feel like a clinical chore. We've built a sanctuary where every child's unique path is celebrated and nurtured.
               </p>
+              <div className="flex flex-col sm:flex-row gap-4">
+                <a className="bg-secondary-container text-on-secondary-container px-8 py-4 rounded-full font-label-bold text-label-bold flex items-center justify-center gap-2 hover:scale-105 transition-all" href="/contact">
+                  Book Assessment
+                  <span className="material-symbols-outlined">arrow_forward</span>
+                </a>
+                <a className="border-2 border-on-surface px-8 py-4 rounded-full font-label-bold text-label-bold hover:bg-on-surface hover:text-surface transition-all" href="#team">
+                  Meet Our Team
+                </a>
+              </div>
+            </div>
+            <div className="relative hidden md:block">
+              <div className="absolute -top-10 -left-10 w-64 h-64 bg-primary-container rounded-full mix-blend-multiply filter blur-3xl opacity-30 animate-pulse"></div>
+              <div className="rounded-[48px] overflow-hidden rotate-2 hover:rotate-0 transition-transform duration-700 bg-surface-container shadow-2xl"><img className="w-full h-[600px] object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBjK4OaZ6yVUtjH3K1xiZA4cM2hM5xcmUgF6wjGWoso-OSK0WrC-Ao4o4FAJPULJxf6AbH8B0h9uztoHkVsshKxdgmyQ4CkztzMgaAIL2QSSkKMu3Ojy-dJz_8b_ZG2n-iNf-c-SZeGv0AflWnKIyOdnOePYoMpS0PltB9O2rYedY1UGGsVNFTbS7PgDav4bL-ls7RHqlwbIlKuMrdswUcnYLYKkEk4aP2G-lC4L0jkrnujE4J6-lHZUb8xro2yFIhTPPaQeSXVqN82" alt="A warm, brightly lit pediatric therapy room with natural wood Montessori furniture, large windows looking out to a garden, and soft primary yellow accents." /></div>
             </div>
           </div>
-          {/* Path Vector Overlay */}
-          <svg
-            className="absolute top-1/2 left-0 w-full h-full -z-10 opacity-10 pointer-events-none"
-            viewBox="0 0 1200 600"
-          >
-            <path
-              className="path-connector"
-              d="M-100 500 C 200 400, 400 600, 700 300 S 1100 500, 1300 200"
-            />
-          </svg>
         </section>
         {/* Story/Mission/Vision: Oversized & Asymmetric */}
         <section className="py-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto">
@@ -177,7 +184,7 @@ export default function AboutPage() {
           </div>
         </section>
         {/* Meet the Team: Large spacing, circular photos */}
-        <section className="py-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto text-center">
+        <section id="team" className="py-section-gap px-6 md:px-margin-desktop max-w-container-max mx-auto text-center">
           <h2 className="font-headline-lg text-headline-lg mb-4">
             Our Lead Explorers
           </h2>
@@ -335,12 +342,12 @@ export default function AboutPage() {
                 Let's explore your child's potential together.
               </p>
               <div className="flex flex-col sm:flex-row gap-6 justify-center">
-                <Link to="/contact" className="btn-premium bg-primary-container text-on-primary-container px-10 py-5 rounded-full font-label-bold text-label-bold inline-block text-center">
+                <button className="bg-primary-container text-on-primary-container px-10 py-5 rounded-full font-label-bold text-label-bold hover:scale-105 transition-transform duration-200">
                   Book Assessment
-                </Link>
-                <Link to="/services" className="btn-premium border-2 border-surface px-10 py-5 rounded-full font-label-bold text-label-bold inline-block text-center hover:bg-surface hover:text-on-surface">
+                </button>
+                <button className="border-2 border-surface px-10 py-5 rounded-full font-label-bold text-label-bold hover:bg-surface hover:text-on-surface transition-all duration-300">
                   View Services
-                </Link>
+                </button>
               </div>
             </div>
             {/* Abstract Path Graphic */}
@@ -358,6 +365,114 @@ export default function AboutPage() {
           </div>
         </section>
       </main>
+      {/* Footer */}
+      <footer className="bg-surface-container dark:bg-surface-container-highest">
+        <div className="w-full py-section-gap px-6 md:px-margin-desktop grid grid-cols-1 md:grid-cols-2 gap-gutter max-w-container-max mx-auto">
+          <div>
+            <div className="font-headline-lg text-headline-lg font-bold text-on-surface mb-6">
+              Kiddicove
+            </div>
+            <p className="text-on-surface-variant max-w-sm mb-8 font-body-md text-body-md">
+              Creating environments where children don't just grow—they thrive.
+              Premium pediatric therapy for the next generation.
+            </p>
+            <div className="flex gap-4">
+              <a
+                className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary-container transition-colors duration-200"
+                href="#"
+              >
+                <span className="material-symbols-outlined text-on-surface">
+                  share
+                </span>
+              </a>
+              <a
+                className="w-10 h-10 rounded-full bg-surface-container-high flex items-center justify-center hover:bg-primary-container transition-colors duration-200"
+                href="#"
+              >
+                <span className="material-symbols-outlined text-on-surface">
+                  mail
+                </span>
+              </a>
+            </div>
+          </div>
+          <div className="grid grid-cols-2 gap-8">
+            <div className="flex flex-col gap-4">
+              <h5 className="font-label-bold text-label-bold uppercase tracking-widest text-on-surface">
+                Explore
+              </h5>
+              <Link
+                to="/"
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+              >
+                Home
+              </Link>
+              <Link
+                to="/about"
+                className="text-primary font-bold transition-colors duration-200 font-body-md"
+              >
+                About
+              </Link>
+              <Link
+                to="/services"
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+              >
+                Services
+              </Link>
+              <Link
+                to="/resources"
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+              >
+                Resources
+              </Link>
+              <Link
+                to="/contact"
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+              >
+                Contact
+              </Link>
+            </div>
+            <div className="flex flex-col gap-4">
+              <h5 className="font-label-bold text-label-bold uppercase tracking-widest text-on-surface">
+                Support
+              </h5>
+              <a
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+                href="#"
+              >
+                Newsletter
+              </a>
+              <a
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+                href="#"
+              >
+                Privacy Policy
+              </a>
+              <a
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+                href="#"
+              >
+                Terms of Service
+              </a>
+              <a
+                className="text-on-tertiary-fixed-variant hover:text-primary transition-colors duration-200 font-body-md"
+                href="#"
+              >
+                FAQ
+              </a>
+            </div>
+          </div>
+          <div className="md:col-span-2 pt-16 border-t border-on-surface/5 flex flex-col md:flex-row justify-between items-center gap-4">
+            <p className="text-on-tertiary-fixed-variant font-body-md text-body-md">
+              &copy; 2024 Kiddicove. Growing brighter together.
+            </p>
+            <div className="flex gap-8">
+              <span className="text-on-surface-variant text-caption font-caption">
+                Built with love for every child.
+              </span>
+            </div>
+          </div>
+        </div>
+      </footer>
     </>
   );
 }

@@ -12,7 +12,9 @@
 }
 
 @keyframes dashmove {
-  to { stroke-dashoffset: -200; }
+  to {
+    stroke-dashoffset: -200;
+  }
 }
 
 .path-connector {
@@ -21,7 +23,9 @@
 }
 
 @keyframes dash {
-  to { stroke-dashoffset: -1000; }
+  to {
+    stroke-dashoffset: -1000;
+  }
 }
 
 .reveal-on-scroll {
@@ -49,11 +53,15 @@
 }
 
 @media (min-width: 768px) {
-  .pinterest-grid { column-count: 2; }
+  .pinterest-grid {
+    column-count: 2;
+  }
 }
 
 @media (min-width: 1024px) {
-  .pinterest-grid { column-count: 3; }
+  .pinterest-grid {
+    column-count: 3;
+  }
 }
 
 .pinterest-item {
@@ -61,7 +69,7 @@
   margin-bottom: 24px;
 }
 
-details > summary::-webkit-details-marker {
+details>summary::-webkit-details-marker {
   display: none;
 }
 
@@ -73,51 +81,11 @@ details > summary::-webkit-details-marker {
   transform: scale(1.02);
 }
 
-.transition-all-300 { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+.transition-all-300 {
+  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
 
 .glass-background {
   background: rgba(251, 249, 244, 0.8);
   backdrop-filter: blur(8px);
 }
-
-.glass-nav {
-  background: rgba(251, 249, 244, 0.85);
-  backdrop-filter: blur(12px);
-  border-bottom: 1px solid rgba(27, 28, 25, 0.06);
-}
-
-.text-gradient {
-  background: linear-gradient(135deg, #725c00 0%, #984800 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.focus-glow {
-  transition: all 0.2s ease-in-out;
-}
-.focus-glow:focus {
-  border-color: #fe8933;
-  box-shadow: 0 4px 12px -2px rgba(254, 137, 51, 0.15);
-}
-
-.card-premium {
-  border: 1px solid rgba(27, 28, 25, 0.05);
-  transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.card-premium:hover {
-  transform: translateY(-6px);
-  box-shadow: 0 16px 32px -12px rgba(114, 92, 0, 0.15);
-  border-color: rgba(114, 92, 0, 0.15);
-}
-
-.btn-premium {
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
-}
-.btn-premium:hover {
-  transform: translateY(-1px) scale(1.03);
-  box-shadow: 0 8px 20px -6px rgba(152, 72, 0, 0.25);
-}
-.btn-premium:active {
-  transform: scale(0.97);
-}
-

@@ -13,9 +13,9 @@ export default function NavBar() {
   const { pathname } = useLocation();
 
   return (
-    <nav className="sticky top-0 z-50 glass-nav">
+    <nav className="sticky top-0 z-50 bg-surface dark:bg-surface">
       <div className="flex justify-between items-center w-full px-margin-desktop py-4 max-w-container-max mx-auto">
-        <Link to="/" className="font-headline-md text-headline-md font-black text-gradient hover:scale-[1.02] transition-transform duration-300">
+        <Link to="/" className="font-headline-md text-headline-md font-black text-on-surface dark:text-inverse-on-surface">
           Kiddicove
         </Link>
         <div className="hidden md:flex items-center gap-8">
@@ -28,23 +28,19 @@ export default function NavBar() {
               <Link
                 key={link.to}
                 to={link.to}
-                className={`font-label-bold text-label-bold hover:text-secondary hover:scale-105 transition-all duration-200 ${
-                  isActive
+                className={`font-label-bold text-label-bold hover:scale-105 transition-transform duration-200 ${isActive
                     ? "text-primary font-bold border-b-2 border-primary pb-1"
-                    : "text-on-surface-variant/80 dark:text-on-surface-variant/80"
-                }`}
+                    : "text-on-surface-variant dark:text-on-surface-variant"
+                  }`}
               >
                 {link.label}
               </Link>
             );
           })}
         </div>
-        <Link
-          to="/contact"
-          className="btn-premium bg-secondary text-on-secondary px-6 py-2.5 rounded-full font-label-bold text-label-bold text-center inline-block"
-        >
+        <button className="bg-secondary text-on-secondary px-6 py-2.5 rounded-full font-label-bold text-label-bold hover:scale-105 transition-transform duration-200 active:scale-95">
           Book Assessment
-        </Link>
+        </button>
       </div>
     </nav>
   );
